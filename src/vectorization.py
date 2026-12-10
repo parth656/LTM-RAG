@@ -20,6 +20,10 @@ class Vectorizer:
                 embedding_function=embedding_model,
             )
         else:
+            if not chunks:
+                raise FileNotFoundError(
+                    f"No index found in '{CHROMA_DIR}/'. Build it first with: python -m scripts.ingest"
+                )
             print("Creating New Chroma DB")
             vector_db = Chroma.from_documents(
                 documents=chunks,

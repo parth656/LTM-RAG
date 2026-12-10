@@ -7,11 +7,16 @@ from src.retriever import mainRetriever
 vc = Vectorizer()
 
 
-vector_db = vc.hfembedder()
+try:
+    vector_db = vc.hfembedder()
+except FileNotFoundError as error:
+    raise SystemExit(str(error))
 mnr = mainRetriever()
 
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
+if not api_key:
+    raise SystemExit("GEMINI_API_KEY is not set. Copy .env.example to .env and add your key.")
 client = genai.Client(api_key=api_key)
 while True:
     question = input("Question: ").strip()

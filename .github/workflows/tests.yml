@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The tests use fake embeddings, so the large sentence-transformers/torch install is skipped.
+      - name: Install dependencies
+        run: |
+          grep -v '^sentence-transformers' requirements.txt > ci-requirements.txt
+          pip install -r ci-requirements.txt
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
